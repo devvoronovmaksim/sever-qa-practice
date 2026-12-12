@@ -1,0 +1,13 @@
+TC-01	open	123456	123456	PASS
+TC-02	days-1	1346	1346	PASS
+TC-03	days-2	25	25	PASS
+TC-04	max-5000	1346	136	FAIL
+TC-05	sort	361452	236145	FAIL
+TC-06	days-2 max-5000	empty	empty	PASS
+TC-07	days-2 max-5000 reset	123456	123456	PASS
+TC-08	fav-1	123456	123456	PASS
+TC-09	fav-1 only	1	1	PASS
+TC-10	fav-1 only fav-1	empty	empty	PASS
+TC-11	max-9000	13456	13456	PASS
+TC-12	fav-1 days-2 reset only	1	1	PASS
+1.0  PASS=10  FAIL=2
