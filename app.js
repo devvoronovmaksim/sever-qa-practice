@@ -1,5 +1,5 @@
 'use strict';
-const version='1.0';
+const version='1.1';
 const routes=[
  [1,'Выборг',1,4900,'Замок и парк Монрепо','G'],
  [2,'Рускеала',2,12000,'Мраморный каньон','B'],
@@ -18,8 +18,8 @@ function change(old,action){
  return s;
 }
 function result(s){
- const list=routes.filter(r=>(!s.days||s.days===r.days)&&(!s.max||r.price<s.max)&&(!s.only||s.fav.includes(r.id)));
- if(s.sort)list.sort((a,b)=>String(a.price).localeCompare(String(b.price)));
+ const list=routes.filter(r=>(!s.days||s.days===r.days)&&(!s.max||r.price<=s.max)&&(!s.only||s.fav.includes(r.id)));
+ if(s.sort)list.sort((a,b)=>a.price-b.price);
  return list;
 }
 const fmt=n=>String(n).replace(/(\d)(\d{3})$/,'$1 $2');
