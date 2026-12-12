@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Север. Каталог поездок из Петербурга на один или два дня. Подбор по цене, сортировка и избранное.">
+<title>Север — поездки выходного дня</title>
+<style>body{margin:0;background:#f3f6f5}main{max-width:1220px;margin:1.2vh auto;min-width:730px}svg{display:block;width:100%;height:auto}g[role=button]{cursor:pointer;outline:none}g[role=button]:hover rect,g[role=button]:focus-visible rect{stroke:#ef9c41;stroke-width:3}</style>
+<main id="app" aria-label="Каталог"></main>
+<script src="app.js"></script><script>
+const container=document.getElementById('app');
+let state=initial();
+function render(key){
+ container.innerHTML=view(state);
+ if(key)container.querySelector('[data-action="'+key+'"]')?.focus({preventScroll:true});
+}
+function press(e){
+ const key=e.target.closest('[data-action]')?.dataset.action;
+ if(key){state=change(state,key);render(key)}
+}
+container.addEventListener('click',press);
+container.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();press(e)}});
+render();
+</script></html>
